@@ -1,0 +1,108 @@
+---
+import { SITE } from '../config.mjs';
+import { EMAIL, FORM_KEY } from '../contact';
+// Trois cas : envoi direct (clé Web3Forms), sinon messagerie du visiteur, sinon renvoi vers le téléphone.
+const mode = FORM_KEY ? 'direct' : EMAIL ? 'mail' : 'tel';
+const action = { direct: 'https://api.web3forms.com/submit', mail: `mailto:${EMAIL}`, tel: undefined }[mode];
+---
+<section class="band dark" id="contact"><div class="wrap contact">
+  <div>
+    <div class="lbl">Contact</div>
+    <h2>Recevez votre <em>maquette offerte.</em></h2>
+    <p class="lead mt">Dites-moi le nom de votre studio : je vous envoie une proposition de page d'accueil sous 48 heures, sans engagement.</p>
+    <div class="ways">
+      {EMAIL && <a href={`mailto:${EMAIL}`}><span>E-mail</span>{EMAIL}</a>}
+      <a href={SITE.phoneHref}><span>Téléphone</span>{SITE.phone}</a>
+      <div><span>Basé à</span>Genève · Suisse romande</div>
+    </div>
+  </div>
+  <form id="f" method="post" action={action} enctype={mode === 'mail' ? 'text/plain' : undefined} data-mode={mode} data-email={EMAIL || undefined} data-tel={SITE.phone}>
+    {FORM_KEY && <Fragment>
+      <input type="hidden" name="access_key" value={FORM_KEY}>
+      <input type="hidden" name="subject" value="Demande de maquette depuis le site">
+      <input type="hidden" name="from_name" value="Site Aidan Breslin">
+      <input class="pot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </Fragment>}
+    <div class="f2"><label for="n">Votre nom<input id="n" name="name" autocomplete="name" required></label><label for="s">Votre studio<input id="s" name="studio" autocomplete="organization" required></label></div>
+    <label for="e">Votre e-mail<input id="e" name="email" type="email" autocomplete="email" required></label>
+    <label for="m">Votre message (facultatif)<textarea id="m" name="message" placeholder="Votre site actuel, vos envies, votre outil de réservation…"></textarea></label>
+    <button class="btn" type="submit">Recevoir ma maquette offerte →</button>
+    <p class="priv">Vos données servent uniquement à vous répondre. <a href="/confidentialite/">Confidentialité</a></p>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+</div></section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#f')!;
+  const msg = document.querySelector<HTMLElement>('#msg')!;
+  const button = form.querySelector('button')!;
+  const fields = [...form.querySelectorAll<HTMLInputElement>('[required]')];
+  const { mode, email, tel } = form.dataset;
+  const elsewhere = email ? `écrivez-moi à ${email}` : `appelez-moi au ${tel}`;
+  form.noValidate = true; // nos messages remplacent ceux du navigateur
+
+  const isWrong = (el: HTMLInputElement) => {
+    const v = el.value.trim();
+    return !v || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(v));
+  };
+  const clear = (el: HTMLInputElement) => { el.classList.remove('err'); el.removeAttribute('aria-invalid'); };
+  fields.forEach((el) => el.addEventListener('input', () => { if (!isWrong(el)) clear(el); }));
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    fields.forEach(clear);
+    const wrong = fields.filter(isWrong);
+    if (wrong.length) {
+      void form.offsetWidth; // relance l'animation
+      wrong.forEach((el) => { el.classList.add('err'); el.setAttribute('aria-invalid', 'true'); });
+      msg.textContent = 'Merci de remplir votre nom, votre studio et un e-mail valide.';
+      wrong[0].focus();
+      return;
+    }
+    const data = new FormData(form);
+    if (mode === 'tel') {
+      msg.textContent = `Le formulaire n'est pas encore activé : rien n'a été envoyé. Merci, ${elsewhere}.`;
+      return;
+    }
+    if (mode === 'mail') {
+      const body = `Nom : ${data.get('name')}\nStudio : ${data.get('studio')}\nE-mail : ${data.get('email')}\n\n${data.get('message')}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(`Demande de maquette : ${data.get('studio')}`)}&body=${encodeURIComponent(body)}`;
+      msg.textContent = `Votre messagerie s'ouvre avec votre demande : il reste à l'envoyer. Si rien ne s'ouvre, ${elsewhere}.`;
+      return;
+    }
+    button.disabled = true;
+    msg.textContent = 'Envoi en cours…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message);
+      form.reset();
+      msg.textContent = 'Merci ! Votre demande est bien envoyée. Vous recevrez votre maquette sous 48 heures.';
+    } catch {
+      msg.textContent = `L'envoi n'a pas fonctionné. Réessayez, ou ${elsewhere}.`;
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px)}
+.ways{display:grid;gap:14px;margin-top:30px}
+.ways a,.ways div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid rgba(246,241,233,.18);text-decoration:none;color:var(--cream)}
+.ways span{color:#CDBFAE;font-size:14px}
+form{background:rgba(246,241,233,.06);border:1px solid rgba(246,241,233,.16);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{font-size:13px;color:#CDBFAE;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;color:var(--cream);background:rgba(0,0,0,.18);border:1px solid rgba(246,241,233,.22);border-radius:12px;padding:12px 14px;width:100%}
+textarea{min-height:120px;resize:vertical}
+::placeholder{color:#A9998A;opacity:1}
+.pot{display:none}
+input.err{border-color:#E39B7B;animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+form .btn{background:var(--cream);color:var(--deep);border-color:var(--cream);justify-self:start;cursor:pointer;font-family:var(--sans)}
+form .btn:disabled{opacity:.6;cursor:progress}
+.msg{font-size:14px;color:#D9B88C;min-height:20px}
+.priv{margin:0;font-size:13px;color:#CDBFAE}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+@media(max-width:520px){.f2{grid-template-columns:1fr}}
+</style>

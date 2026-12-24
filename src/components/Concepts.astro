@@ -1,0 +1,59 @@
+---
+// Règle d'honnêteté : uniquement des studios fictifs, signalés comme démo ou concept.
+import { SITE } from '../config.mjs';
+const concepts = [
+  { n: 'Studio Lumen', tag: 'Démo en ligne', d: 'Pilates et yoga, palette crème et brun, planning modifiable par le studio.', bg: '#F5F0E8', ink: '#2A1F17', ac: '#8B5E3C', side: '#D9C8B0', mid: '#6E4A30', back: '#E8DDCD', t: ['Bouger fort.', 'Respirer mieux.'], url: SITE.demoUrl },
+  { n: 'Maison Vapeur', tag: 'Concept', d: 'Sauna au bord du lac : lieux sur une carte, réservation par créneau.', bg: '#DCE3E3', ink: '#1F2E35', ac: '#8A5716', side: '#C9D3D2', mid: '#2F5563', back: '#C9D3D2', t: ['Le chaud.', 'Le lac.'] },
+  { n: 'Atelier Barre', tag: 'Concept', d: 'Studio boutique de barre : ambiance encre et or, méthode signature.', bg: '#EEE7D8', ink: '#1F1E1B', ac: '#7A6110', side: '#DCD3C0', mid: '#3B3A36', back: '#DCD3C0', t: ['Sculpter.', 'Avec grâce.'] },
+];
+---
+<section class="band" id="concepts"><div class="wrap">
+  <div class="lbl">Concepts</div>
+  <h2>Trois ambiances, <em>un même soin du détail.</em></h2>
+  <p class="lead mt">Studio Lumen est un site de démonstration en ligne, que vous pouvez visiter. Les deux autres sont des concepts réalisés pour des studios fictifs.</p>
+  <div class="cgrid" data-reveal>
+    {concepts.map((c) => (
+      <article class="cc">
+        <div class="mk" style={`background:${c.back}`} aria-hidden="true"><div class="win" style={`background:${c.bg};color:${c.ink}`}>
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="t">{c.n.toUpperCase()}</div>
+          <div class="h">{c.t[0]} <i style={`color:${c.ac}`}>{c.t[1]}</i></div>
+          <div class="a"><span style={`background:${c.side};height:62%`}></span><span style={`background:${c.mid};height:88%`}></span><span style={`background:${c.side};height:62%`}></span></div>
+        </div></div>
+        <div class="tx">
+          <span class:list={['tag', { live: c.url }]}>{c.tag}</span>
+          <h3>{c.n}</h3><p>{c.d}</p>
+          {c.url && <a class="more" href={c.url} target="_blank" rel="noopener">Visiter le site →<span class="sr"> {c.n} (nouvel onglet)</span></a>}
+        </div>
+      </article>
+    ))}
+  </div>
+</div></section>
+<script>
+  // Halo discret qui suit la souris : ordinateur uniquement.
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches)
+    document.querySelectorAll<HTMLElement>('.cc').forEach((el) => el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--x', `${e.clientX - r.left}px`);
+      el.style.setProperty('--y', `${e.clientY - r.top}px`);
+    }));
+</script>
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:46px}
+.cc{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--paper);--x:50%;--y:50%}
+.cc::before{content:"";position:absolute;inset:0;background:radial-gradient(240px at var(--x) var(--y),color-mix(in srgb,var(--bronze) 16%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+@media(hover:hover){.cc:hover::before{opacity:1}}
+.mk{aspect-ratio:4/3.1;padding:20px 20px 0;display:flex;align-items:flex-end;justify-content:center}
+.win{width:100%;height:100%;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 14px 30px -18px rgba(20,12,6,.5);display:flex;flex-direction:column}
+.bar{height:16px;display:flex;gap:4px;align-items:center;padding:0 8px;background:rgba(0,0,0,.12)}.bar i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.6)}
+.t{font:500 10px var(--sans);letter-spacing:.14em;text-align:center;margin-top:10px}
+.h{font:400 clamp(18px,2.2vw,24px)/1 var(--serif);text-align:center;margin:8px 10px}
+.a{display:flex;gap:6%;justify-content:center;align-items:flex-end;flex:1;padding:6px 14% 0}
+.a span{flex:1;border-radius:999px 999px 0 0}
+.tx{position:relative;padding:20px 22px 24px}.tx h3{font-size:24px;margin-bottom:6px}.tx p{margin:0;font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);margin-bottom:10px;color:var(--soft)}
+.tag.live{border-color:var(--bronze);color:var(--bronze-t)}
+.more{display:inline-block;margin-top:6px;padding:6px 0;font-size:14px;color:var(--bronze-t);text-decoration:none}.more:hover{text-decoration:underline}
+@media(max-width:960px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cgrid{grid-template-columns:1fr}}
+</style>

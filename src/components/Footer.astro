@@ -1,0 +1,7 @@
+<footer><div class="wrap"><span>© <span id="y">{new Date().getFullYear()}</span> Aidan Breslin · Création de sites pour studios · Genève</span><span><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></span></div></footer>
+<script>document.querySelector('#y')!.textContent = String(new Date().getFullYear());</script>
+<style>
+footer{padding:34px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+a{display:inline-block;padding:4px 0}
+</style>

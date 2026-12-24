@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page introuvable | Aidan Breslin, sites pour studios" description="Cette page n'existe pas ou a été déplacée. Retrouvez la création de sites web pour studios de Pilates, de yoga et de bien-être à Genève sur la page d'accueil." noindex>
+  <section class="band"><div class="wrap nf">
+    <div class="door" aria-hidden="true"><span>404</span></div>
+    <div>
+      <div class="lbl">Page introuvable</div>
+      <h1>Cette porte <em>est fermée.</em></h1>
+      <p class="lead mt">La page que vous cherchez n'existe pas ou a été déplacée. L'accueil, lui, est toujours ouvert.</p>
+      <p><a class="btn" href="/">Revenir à l'accueil →</a></p>
+    </div>
+  </div></section>
+</Base>
+<style>
+.nf{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(30px,6vw,90px);align-items:center;min-height:52vh}
+.door{aspect-ratio:3/4;border-radius:999px 999px 0 0;background:linear-gradient(170deg,#3A2A1E,#1E1B18);color:#D9B88C;display:grid;place-items:center}
+.door span{font:400 clamp(56px,8vw,96px)/1 var(--serif)}
+@media(max-width:760px){.nf{grid-template-columns:1fr}.door{max-width:200px}}
+</style>

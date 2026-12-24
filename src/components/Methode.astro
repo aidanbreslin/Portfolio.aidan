@@ -1,0 +1,29 @@
+---
+const steps = [
+  ['i', 'Une maquette offerte', "Je prépare une proposition de page d'accueil pour votre studio, avec vos couleurs et vos cours. Vous la regardez, sans engagement.", 'Sous 48 h'],
+  ['ii', "On l'ajuste ensemble", 'Un appel de 20 minutes : vos envies, vos textes, vos photos. Deux tours de corrections sont inclus.', 'Semaine 1'],
+  ['iii', 'Je construis le site', "Jusqu'à 5 pages, parfait sur téléphone, avec votre outil de réservation intégré (bsport, Eversports, Mindbody…).", 'Semaines 2 et 3'],
+  ['iv', 'Vous êtes autonome', 'Mise en ligne à votre nom, puis 30 minutes pour vous montrer comment changer un horaire ou une photo vous-même.', 'Environ 3 semaines'],
+];
+---
+<section class="band" id="methode"><div class="wrap">
+  <div class="lbl">La méthode</div>
+  <h2>Quatre étapes, <em>et vous ne gérez rien de technique.</em></h2>
+  <p class="lead mt">Vous voyez votre site avant de payer quoi que ce soit. Ensuite, je m'occupe de tout jusqu'à la mise en ligne.</p>
+  <ol class="steps" data-reveal>
+    {steps.map(([n, title, text, when]) => (
+      <li class="step"><div class="n" aria-hidden="true">{n}</div><h3>{title}</h3><p>{text}</p><span class="when">{when}</span></li>
+    ))}
+  </ol>
+  <div class="track"></div>
+</div></section>
+<style>
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:50px 0 0}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 24px}
+.n{font:400 54px/1 var(--serif);color:var(--bronze)}
+h3{margin:18px 0 10px}.step p{margin:0;color:var(--soft);font-size:15px}
+.when{display:inline-block;margin-top:18px;font-size:13px;padding:5px 12px;border-radius:999px;background:var(--sand);color:var(--ink)}
+.track{height:2px;margin-top:34px;border-radius:2px;background:linear-gradient(90deg,var(--bronze),transparent),var(--line)}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+</style>

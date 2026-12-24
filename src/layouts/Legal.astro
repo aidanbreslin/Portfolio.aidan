@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+const { title, description } = Astro.props;
+---
+<Base title={title} description={description}>
+  <article class="band"><div class="txt"><slot /><p><a href="/">← Retour à l'accueil</a></p></div></article>
+</Base>
+<style is:global>
+.txt{max-width:720px;margin:0 auto}
+.txt h1{font-size:clamp(40px,5.4vw,64px);margin-bottom:28px}
+.txt h2{font-size:28px;margin:40px 0 10px}
+.txt p,.txt li{color:var(--soft)}
+.txt strong{color:var(--ink);font-weight:500}
+.txt a{color:var(--bronze-t)}
+</style>

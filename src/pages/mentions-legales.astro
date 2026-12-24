@@ -1,0 +1,21 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { SITE } from '../config.mjs';
+import { EMAIL } from '../contact';
+---
+<Legal title="Mentions légales | Aidan Breslin, sites pour studios" description="Mentions légales du site d'Aidan Breslin, créateur de sites web pour studios de Pilates, de yoga et de bien-être à Genève : éditeur, contact, hébergement.">
+  <div class="lbl">Informations légales</div>
+  <h1>Mentions <em>légales</em></h1>
+  <h2>Éditeur du site</h2>
+  <p><strong>{SITE.name}</strong><br>{SITE.city}, Suisse<br>{EMAIL && <Fragment>E-mail : <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br></Fragment>}Téléphone : <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+  <h2>Hébergement</h2>
+  <p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis (<a href="https://www.cloudflare.com" rel="noopener">cloudflare.com</a>).</p>
+  <h2>Concepts présentés</h2>
+  <p>Studio Lumen, Maison Vapeur et Atelier Barre sont des studios fictifs, imaginés pour montrer mon travail. Toute ressemblance avec un établissement existant serait fortuite.</p>
+  <h2>Marques citées</h2>
+  <p>bsport, Eversports, Mindbody et agenda.ch appartiennent à leurs propriétaires respectifs. Ils sont cités comme exemples d'outils de réservation, sans partenariat.</p>
+  <h2>Droits d'auteur</h2>
+  <p>Les textes et le design de ce site sont la propriété d'Aidan Breslin. Leur reproduction demande un accord écrit.</p>
+  <h2>Données personnelles</h2>
+  <p>Leur traitement est décrit dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+</Legal>

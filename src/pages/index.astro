@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Constat from '../components/Constat.astro';
+import Methode from '../components/Methode.astro';
+import Inclus from '../components/Inclus.astro';
+import Concepts from '../components/Concepts.astro';
+import Tarif from '../components/Tarif.astro';
+import Faq from '../components/Faq.astro';
+import APropos from '../components/APropos.astro';
+import Contact from '../components/Contact.astro';
+import { SITE, OFFER } from '../config.mjs';
+import { EMAIL } from '../contact';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE.url}/#service`,
+  name: 'Aidan Breslin, sites pour studios',
+  description: 'Création de sites internet avec réservation en ligne pour studios de Pilates, de yoga et lieux de bien-être.',
+  url: `${SITE.url}/`,
+  image: `${SITE.url}/og.png`,
+  email: EMAIL || undefined,
+  telephone: SITE.phone,
+  priceRange: `${OFFER.price} CHF`,
+  address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: 'GE', addressCountry: 'CH' },
+  founder: { '@type': 'Person', name: SITE.name },
+  areaServed: [
+    { '@type': 'City', name: 'Genève' },
+    { '@type': 'City', name: 'Lausanne' },
+    { '@type': 'AdministrativeArea', name: 'Vaud' },
+  ],
+  makesOffer: {
+    '@type': 'Offer',
+    name: 'Offre studio fondateur',
+    description: `Site complet jusqu'à 5 pages, réservation intégrée et espace d'édition. Prix de lancement réservé aux ${OFFER.spots} premiers studios.`,
+    price: OFFER.price,
+    priceCurrency: 'CHF',
+    itemOffered: { '@type': 'Service', name: 'Création de site web pour studio de Pilates, de yoga ou de bien-être' },
+  },
+};
+---
+<Base
+  title="Création de site pour studio de Pilates et yoga à Genève | Aidan Breslin"
+  description="Création de sites web pour studios de Pilates, de yoga et de bien-être à Genève et en Suisse romande : réservation en ligne intégrée, prix fixe de 999 CHF."
+  jsonLd={jsonLd}
+>
+  <Hero />
+  <Constat />
+  <Methode />
+  <Inclus />
+  <Concepts />
+  <Tarif />
+  <Faq />
+  <APropos />
+  <Contact />
+</Base>

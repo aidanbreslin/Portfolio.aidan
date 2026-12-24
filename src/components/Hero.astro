@@ -1,0 +1,40 @@
+<section class="band" id="top"><div class="wrap hero">
+  <div>
+    <div class="lbl">Création de sites pour studios de Pilates, de yoga et de bien-être</div>
+    <h1>Des sites à la hauteur <em>de vos studios.</em></h1>
+    <p class="lead">Je crée des sites élégants pour les studios de Genève et de Suisse romande : votre réservation intégrée, une page qui donne envie de venir, et un site que vous modifiez vous-même.</p>
+    <div class="cta"><a class="btn" href="#contact">Recevoir ma maquette offerte →</a><a class="btn ghost" href="#methode">Comment ça marche</a></div>
+    <div class="trust"><span>Maquette offerte, sans engagement</span><span>Prix fixe, sans abonnement</span><span>Le site vous appartient</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="arch2"></div><div class="arch"></div>
+    <div class="phone"><div class="scr"><div class="top"><span>9:41</span><span>●●●</span></div><div class="nm">STUDIO LUMEN</div><div class="ttl">Bouger fort.<br><i>Respirer mieux.</i></div><div class="ph"></div><div class="bk">Réserver un cours</div></div></div>
+    <div class="card float"><b>Réserver</b><span>en 2 clics, depuis votre outil actuel</span></div>
+    <div class="card card2 float d"><b>Modifiable</b><span>horaires, textes et photos, par vous</span></div>
+  </div>
+</div></section>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,70px);align-items:center}
+.lead{margin:26px 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:38px;font-size:14px;color:var(--soft)}
+.trust span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bronze);margin-right:9px;vertical-align:2px}
+.stage{position:relative;aspect-ratio:1/1.05;max-width:540px;margin-left:auto;width:100%}
+.arch{position:absolute;inset:4% 6% 0 14%;border-radius:999px 999px 0 0;background:linear-gradient(170deg,#3A2A1E,#1E1B18);overflow:hidden}
+.arch::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 30% 18%,rgba(232,206,170,.35),transparent 70%)}
+.arch2{position:absolute;left:0;bottom:0;width:38%;aspect-ratio:1/1.5;border-radius:999px 999px 0 0;background:linear-gradient(170deg,#E8DDCD,#D2C0A6)}
+.phone{position:absolute;right:4%;bottom:6%;width:46%;aspect-ratio:9/18.5;border-radius:34px;background:#14110E;padding:9px;box-shadow:0 30px 60px -20px rgba(20,12,6,.55),inset 0 0 0 1.5px #3b3129;z-index:2}
+.scr{height:100%;border-radius:26px;background:#F6F1E9;overflow:hidden;color:#1E1B18;display:flex;flex-direction:column}
+.top{font:500 9px var(--sans);display:flex;justify-content:space-between;padding:10px 14px 6px;color:#6B5F54}
+.nm{text-align:center;font:500 15px var(--serif);letter-spacing:.12em;margin-top:6px}
+.ttl{text-align:center;font:400 24px/1 var(--serif);margin:14px 10px 6px}.ttl i{color:#7F5732}
+.ph{margin:10px 14px;flex:1;border-radius:999px 999px 6px 6px;background:linear-gradient(170deg,#7A5638,#3A2A1E)}
+.bk{margin:0 14px 14px;height:30px;border-radius:999px;background:#1E1B18;color:#F6F1E9;font:500 10px var(--sans);display:grid;place-items:center}
+.card{position:absolute;left:0;top:16%;z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px -22px rgba(30,20,10,.45);font-size:13px;width:min(210px,44%)}
+.card b{display:block;font:500 22px var(--serif)}.card span{color:var(--soft)}
+.card2{top:56%}
+.float{animation:fl 7s ease-in-out infinite}.float.d{animation-delay:-3.5s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.stage{margin:0 auto;max-width:460px}}
+@media(max-width:480px){.nm{font-size:12px;letter-spacing:.08em}.ttl{font-size:20px;margin-inline:4px}}
+</style>

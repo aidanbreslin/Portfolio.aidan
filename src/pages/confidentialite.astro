@@ -1,0 +1,33 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { SITE } from '../config.mjs';
+import { EMAIL, FORM_KEY } from '../contact';
+const href = EMAIL ? `mailto:${EMAIL}` : SITE.phoneHref;
+const label = EMAIL || SITE.phone;
+---
+<Legal title="Politique de confidentialité | Aidan Breslin, sites pour studios" description="Quelles données le formulaire de contact collecte, pourquoi, combien de temps elles sont gardées, qui les traite et comment demander leur suppression (nLPD).">
+  <div class="lbl">Loi fédérale sur la protection des données (nLPD)</div>
+  <h1>Politique de <em>confidentialité</em></h1>
+  <p>Dernière mise à jour : 24 décembre 2026.</p>
+  <h2>Responsable du traitement</h2>
+  <p><strong>{SITE.name}</strong>, {SITE.city}, Suisse. Pour toute question : <a href={href}>{label}</a>.</p>
+  <h2>Données collectées</h2>
+  <p>Seulement celles que vous écrivez dans le formulaire de contact : votre nom, le nom de votre studio, votre e-mail et votre message. Si vous m'écrivez ou m'appelez directement, je reçois aussi votre adresse e-mail ou votre numéro.</p>
+  <h2>Pourquoi</h2>
+  <p>Pour répondre à votre demande, préparer votre maquette et, si vous le souhaitez, un devis. Vos données ne sont ni vendues, ni utilisées pour de la publicité.</p>
+  <h2>Qui les traite</h2>
+  <ul>
+    {FORM_KEY
+      ? <li><strong>Web3Forms</strong> (Web3Creative, Inde) transmet le contenu du formulaire vers ma boîte e-mail. Ses serveurs se trouvent aux États-Unis.</li>
+      : <li><strong>Votre propre messagerie</strong> : le formulaire prépare un e-mail que vous envoyez vous-même. Aucun service de formulaire n'intervient.</li>}
+    <li><strong>Apple</strong> (iCloud) héberge ma boîte e-mail. Des données peuvent être traitées hors de Suisse, notamment aux États-Unis.</li>
+    <li><strong>Cloudflare</strong> (États-Unis) héberge ce site et traite des données techniques, comme votre adresse IP, pour l'afficher et le protéger, sur des serveurs répartis dans le monde.</li>
+  </ul>
+  {FORM_KEY && <p>L'Inde ne figure pas parmi les pays dont la Suisse reconnaît le niveau de protection des données comme suffisant. L'envoi du formulaire sert à traiter votre demande ; si vous préférez éviter ce service, contactez-moi directement par e-mail ou par téléphone.</p>}
+  <h2>Durée de conservation</h2>
+  <p>Si nous ne travaillons pas ensemble, je supprime vos messages au plus tard 12 mois après notre dernier échange. Si nous signons un contrat, les documents comptables sont gardés 10 ans, comme la loi suisse l'exige.{FORM_KEY && " Web3Forms indique conserver les envois jusqu'à trois ans sur ses serveurs ; sur demande de votre part, je lui demande de les effacer plus tôt."}</p>
+  <h2>Cookies et statistiques</h2>
+  <p>Ce site n'utilise aucun cookie, aucun traceur publicitaire et aucun outil de statistiques. Les polices sont hébergées sur le site lui-même : aucune requête n'est envoyée à Google.</p>
+  <h2>Vos droits</h2>
+  <p>Vous pouvez demander à tout moment quelles données je détiens sur vous, les faire corriger, les recevoir ou les faire supprimer. Il suffit de me contacter (<a href={href}>{label}</a>) ; je réponds dans les 30 jours. Vous pouvez aussi vous adresser au <a href="https://www.edoeb.admin.ch" rel="noopener">Préposé fédéral à la protection des données et à la transparence</a>.</p>
+</Legal>

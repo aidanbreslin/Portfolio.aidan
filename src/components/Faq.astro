@@ -1,0 +1,29 @@
+---
+const faq = [
+  ["Est-ce que la maquette m'engage à quelque chose ?", 'Non. Je la prépare gratuitement pour vous montrer ce qui est possible. Si elle ne vous plaît pas, on en reste là, sans frais.'],
+  ['Combien de temps faut-il ?', "Environ trois semaines entre la signature et la mise en ligne, dès que j'ai reçu vos textes, vos photos et votre logo."],
+  ['Est-ce que je peux modifier le site moi-même ?', "Oui. Vous changez horaires, textes, prix et photos depuis un espace d'édition simple, sans toucher au code. Je vous montre tout pendant 30 minutes."],
+  ['Ça marche avec mon outil de réservation ?', "Oui, s'il propose un module à intégrer, comme bsport, Eversports, Mindbody ou agenda.ch. Vos clients réservent directement depuis votre site."],
+  ['À qui appartient le site ?', "À vous. Le nom de domaine, l'hébergement et les comptes sont ouverts à votre nom dès le départ, et les droits vous sont cédés au paiement complet."],
+  ["Et s'il y a un problème après la mise en ligne ?", "Le site est conçu pour fonctionner sans entretien. Si vous souhaitez des changements importants plus tard, je vous fais un devis à l'heure, sans obligation."],
+];
+---
+<section class="band" id="faq"><div class="wrap">
+  <div class="lbl">Questions fréquentes</div>
+  <h2>Ce qu'on me demande <em>le plus souvent.</em></h2>
+  <div class="faq">{faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
+</div></section>
+<style>
+.faq{max-width:860px;margin-top:40px;border-top:1px solid var(--line);interpolate-size:allow-keywords}
+details{border-bottom:1px solid var(--line)}
+/* Hauteur animée dans les navigateurs récents ; ailleurs, la réponse apparaît en fondu. */
+details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
+details[open]::details-content{height:auto}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:400 clamp(22px,2.4vw,27px)/1.2 var(--serif);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 28px var(--sans);color:var(--bronze);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+p{margin:0 0 22px;color:var(--soft);max-width:68ch}
+details[open] p{animation:op .35s ease}
+@keyframes op{from{opacity:0;transform:translateY(-6px)}}
+</style>

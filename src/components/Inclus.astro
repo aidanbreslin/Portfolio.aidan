@@ -1,0 +1,56 @@
+---
+const items = [
+  ['Design sur mesure', 'À vos couleurs, avec vos photos et votre ton.'],
+  ["Jusqu'à 5 pages", 'Accueil, cours, tarifs, équipe, contact.'],
+  ['Parfait sur téléphone', "Pensé d'abord pour le mobile."],
+  ['Réservation intégrée', 'Votre outil actuel, directement sur le site.'],
+  ["Espace d'édition", 'Horaires, textes et photos modifiables par vous.'],
+  ['Trouvé sur Google', 'Titres, descriptions, plan du site et aperçu WhatsApp soignés.'],
+  ['Mise en ligne à votre nom', 'Hébergement gratuit, domaine à vous.'],
+  ['Conforme à la nLPD', 'Page de confidentialité incluse.'],
+];
+---
+<section class="band" id="inclus"><div class="wrap inc">
+  <div>
+    <div class="lbl">Ce qui est inclus</div>
+    <h2>Un site complet, <em>que vous gardez.</em></h2>
+    <p class="lead mt">Pas d'abonnement mensuel, pas de dépendance. L'hébergement est gratuit, le nom de domaine et les comptes sont à votre nom.</p>
+    <div class="demo">
+      <div class="lbl">Essayez : c'est aussi simple pour vous</div>
+      <div class="row"><label for="h">Lundi · Pilates Reformer<span class="sr">, horaire</span></label><input id="h" value="07:00" maxlength="12" autocomplete="off"></div>
+      <div class="row"><span>Le site affichera</span><strong id="hv">07:00</strong></div>
+      <button id="save" type="button">Enregistrer</button><div class="ok" id="ok" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="list">{items.map(([title, text]) => <div><h3>{title}</h3><span>{text}</span></div>)}</div>
+</div></section>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#h')!;
+  const shown = document.querySelector('#hv')!;
+  const ok = document.querySelector('#ok')!;
+  let timer = 0;
+  document.querySelector('#save')!.addEventListener('click', () => {
+    const value = input.value.trim() || '07:00';
+    ok.textContent = 'Enregistré. En ligne dans environ une minute.';
+    clearTimeout(timer);
+    timer = window.setTimeout(() => { shown.textContent = value; ok.textContent = "C'est en ligne."; }, 900);
+  });
+</script>
+<style>
+section{background:var(--sand)}
+.inc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.list div{padding:22px 18px 22px 0;border-bottom:1px solid var(--line)}
+.list div:nth-child(odd){border-right:1px solid var(--line)}.list div:nth-child(even){padding-left:22px}
+.list h3{font:500 21px/1.25 var(--serif);margin-bottom:4px}.list span{font-size:14px;color:var(--soft)}
+.demo{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px}
+.demo .lbl{margin:0 0 4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row + .row{border:0}
+#hv{font:500 22px var(--serif)}
+input{font:inherit;font-size:16px;width:110px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{margin-top:6px;font:500 14px var(--sans);min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.ok{font-size:14px;color:var(--bronze-t);min-height:22px;margin-top:8px}
+@media(max-width:860px){.inc{grid-template-columns:1fr}}
+@media(max-width:520px){.list{grid-template-columns:1fr}.list div:nth-child(odd){border-right:0}.list div:nth-child(even){padding-left:0}}
+</style>
