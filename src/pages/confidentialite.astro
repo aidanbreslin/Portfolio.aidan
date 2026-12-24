@@ -4,6 +4,8 @@ import { SITE } from '../config.mjs';
 import { EMAIL, FORM_KEY, ANALYTICS_TOKEN } from '../contact';
 const href = EMAIL ? `mailto:${EMAIL}` : SITE.phoneHref;
 const label = EMAIL || SITE.phone;
+const boite = /@(icloud|me|mac)\.com$/i.test(EMAIL) ? 'apple' : /@aidanbreslin\.ch$/i.test(EMAIL) ? 'infomaniak' : '';
+if (EMAIL && !boite) console.warn('[confidentialite] Fournisseur e-mail inconnu : ajoutez-le à la liste des prestataires.');
 ---
 <Legal title="Politique de confidentialité | Aidan Breslin, sites pour studios" description="Quelles données le formulaire de contact collecte, pourquoi, combien de temps elles sont gardées, qui les traite et comment demander leur suppression (nLPD).">
   <div class="lbl">Loi fédérale sur la protection des données (nLPD)</div>
@@ -33,7 +35,9 @@ const label = EMAIL || SITE.phone;
       ? <li><strong>Web3Forms</strong>, service de Web3Creative (Inde), transmet le contenu du formulaire vers ma boîte e-mail. Vos données sont traitées en Inde et aux États-Unis, où se trouvent ses serveurs, et peuvent l'être par ses sous-traitants, notamment dans l'Union européenne. Garantie : les clauses contractuelles types de la Commission européenne, intégrées à l'<a href="https://web3forms.com/dpa" rel="noopener">accord de traitement des données de Web3Forms</a>, qui vise aussi les transferts depuis la Suisse.</li>
       : <li><strong>Votre propre messagerie</strong> : le formulaire prépare un e-mail que vous envoyez vous-même. Aucun service de formulaire n'intervient.</li>}
     <li><strong>Cloudflare, Inc.</strong> (États-Unis) héberge ce site sur des serveurs répartis dans le monde et traite les données techniques de connexion{ANALYTICS_TOKEN && ', ainsi que les statistiques de visite'}. Garantie : sa certification au <a href="https://www.dataprivacyframework.gov/participant/5666" rel="noopener">Swiss-U.S. Data Privacy Framework</a>, complétée par les clauses contractuelles types de l'<a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">accord de traitement des données de Cloudflare</a>.</li>
-    <li><strong>Apple Distribution International Limited</strong> (Irlande) fournit ma boîte e-mail iCloud. Les messages peuvent être stockés aux États-Unis par Apple Inc. Garantie : les clauses contractuelles types mentionnées dans son <a href="https://www.apple.com/legal/privacy/fr-ww/" rel="noopener">engagement de confidentialité</a>.</li>
+    {/* La boîte qui reçoit les demandes dépend de l'adresse choisie dans PUBLIC_CONTACT_EMAIL. */}
+    {boite === 'apple' && <li><strong>Apple Distribution International Limited</strong> (Irlande) fournit ma boîte e-mail iCloud. Les messages peuvent être stockés aux États-Unis par Apple Inc. Garantie : les clauses contractuelles types mentionnées dans son <a href="https://www.apple.com/legal/privacy/fr-ww/" rel="noopener">engagement de confidentialité</a>.</li>}
+    {boite === 'infomaniak' && <li><strong>Infomaniak Network SA</strong> (Genève, Suisse) fournit ma boîte e-mail. Cette société suisse est elle-même soumise à la nLPD ; voir sa <a hreflang="en" href="https://www.infomaniak.com/en/legal/confidentiality-policy" rel="noopener">politique de confidentialité</a> (en anglais).</li>}
   </ul>
   {FORM_KEY && <p>Si vous préférez éviter le service de formulaire, contactez-moi directement par e-mail ou par téléphone.</p>}
 
