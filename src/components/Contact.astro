@@ -23,6 +23,7 @@ const action = { direct: 'https://api.web3forms.com/submit', mail: `mailto:${EMA
       <input type="hidden" name="from_name" value="Site Aidan Breslin">
       <input class="pot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
     </Fragment>}
+    <div class="piege" aria-hidden="true"><label for="complement">Ne pas remplir ce champ<input id="complement" name="complement" type="text" tabindex="-1" autocomplete="off"></label></div>
     <div class="f2"><label for="n">Votre nom<input id="n" name="name" autocomplete="name" required></label><label for="s">Votre studio<input id="s" name="studio" autocomplete="organization" required></label></div>
     <label for="e">Votre e-mail<input id="e" name="email" type="email" autocomplete="email" required></label>
     <label for="m">Votre message (facultatif)<textarea id="m" name="message" placeholder="Votre site actuel, vos envies, votre outil de réservation…"></textarea></label>
@@ -60,6 +61,13 @@ const action = { direct: 'https://api.web3forms.com/submit', mail: `mailto:${EMA
       return;
     }
     const data = new FormData(form);
+    // Champ piège : invisible pour une personne, souvent rempli par les robots. Rempli = rien n'est envoyé.
+    // Le message reste utile si un navigateur l'a complété tout seul à la place d'un vrai visiteur.
+    if (String(data.get('complement') ?? '').trim()) {
+      msg.textContent = `Votre demande n'a pas pu être envoyée. Merci, ${elsewhere}.`;
+      return;
+    }
+    data.delete('complement');
     if (mode === 'tel') {
       msg.textContent = `Le formulaire n'est pas encore activé : rien n'a été envoyé. Merci, ${elsewhere}.`;
       return;
@@ -97,6 +105,7 @@ input,textarea{font:inherit;font-size:16px;color:var(--cream);background:rgba(0,
 textarea{min-height:120px;resize:vertical}
 ::placeholder{color:#A9998A;opacity:1}
 .pot{display:none}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 input.err{border-color:#E39B7B;animation:sh .4s}
 @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 form .btn{background:var(--cream);color:var(--deep);border-color:var(--cream);justify-self:start;cursor:pointer;font-family:var(--sans)}

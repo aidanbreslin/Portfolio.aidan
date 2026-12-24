@@ -1,7 +1,7 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import { SITE } from '../config.mjs';
-import { EMAIL, FORM_KEY } from '../contact';
+import { EMAIL, FORM_KEY, ANALYTICS_TOKEN } from '../contact';
 const href = EMAIL ? `mailto:${EMAIL}` : SITE.phoneHref;
 const label = EMAIL || SITE.phone;
 ---
@@ -17,10 +17,11 @@ const label = EMAIL || SITE.phone;
   <ul>
     <li><strong>Formulaire de contact</strong> : votre nom, le nom de votre studio, votre e-mail et votre message. Si vous m'écrivez ou m'appelez directement, je reçois aussi votre adresse e-mail ou votre numéro.</li>
     <li><strong>Données techniques de connexion</strong> : adresse IP, date et heure, page demandée, type de navigateur. L'hébergeur les traite pour afficher le site et le protéger.</li>
+    {ANALYTICS_TOKEN && <li><strong>Statistiques de visite</strong> : page consultée, page d'où vous venez, type d'appareil et de navigateur, pays et vitesse d'affichage, mesurés sans vous identifier.</li>}
   </ul>
 
   <h2>But</h2>
-  <p>Répondre à votre demande et préparer une maquette ou un devis. Vos données ne sont ni vendues, ni utilisées pour de la publicité.</p>
+  <p>Répondre à votre demande et préparer une maquette ou un devis. {ANALYTICS_TOKEN && 'Les statistiques servent à savoir quelles pages sont lues et à garder le site rapide. '}Vos données ne sont ni vendues, ni utilisées pour de la publicité.</p>
 
   <h2>Durée de conservation</h2>
   <p>Sans suite à votre demande, je supprime nos échanges 12 mois après le dernier. Si nous signons un contrat, les documents comptables sont gardés 10 ans, comme la loi suisse l'exige.</p>
@@ -31,13 +32,16 @@ const label = EMAIL || SITE.phone;
     {FORM_KEY
       ? <li><strong>Web3Forms</strong>, service de Web3Creative (Inde), transmet le contenu du formulaire vers ma boîte e-mail. Vos données sont traitées en Inde et aux États-Unis, où se trouvent ses serveurs, et peuvent l'être par ses sous-traitants, notamment dans l'Union européenne. Garantie : les clauses contractuelles types de la Commission européenne, intégrées à son <a href="https://web3forms.com/dpa" rel="noopener">accord de traitement des données</a>, qui vise aussi les transferts depuis la Suisse.</li>
       : <li><strong>Votre propre messagerie</strong> : le formulaire prépare un e-mail que vous envoyez vous-même. Aucun service de formulaire n'intervient.</li>}
-    <li><strong>Cloudflare, Inc.</strong> (États-Unis) héberge ce site sur des serveurs répartis dans le monde et traite les données techniques de connexion. Garantie : sa certification au <a href="https://www.dataprivacyframework.gov/participant/5666" rel="noopener">Swiss-U.S. Data Privacy Framework</a>, complétée par les clauses contractuelles types de son <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">accord de traitement des données</a>.</li>
+    <li><strong>Cloudflare, Inc.</strong> (États-Unis) héberge ce site sur des serveurs répartis dans le monde et traite les données techniques de connexion{ANALYTICS_TOKEN && ', ainsi que les statistiques de visite'}. Garantie : sa certification au <a href="https://www.dataprivacyframework.gov/participant/5666" rel="noopener">Swiss-U.S. Data Privacy Framework</a>, complétée par les clauses contractuelles types de son <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">accord de traitement des données</a>.</li>
     <li><strong>Apple Distribution International Limited</strong> (Irlande) fournit ma boîte e-mail iCloud. Les messages peuvent être stockés aux États-Unis par Apple Inc. Garantie : les clauses contractuelles types mentionnées dans son <a href="https://www.apple.com/legal/privacy/fr-ww/" rel="noopener">engagement de confidentialité</a>.</li>
   </ul>
   {FORM_KEY && <p>Si vous préférez éviter le service de formulaire, contactez-moi directement par e-mail ou par téléphone.</p>}
 
   <h2>Cookies, statistiques et polices</h2>
-  <p>Ce site ne dépose aucun cookie et n'utilise ni statistiques, ni traceur publicitaire. Les polices sont hébergées sur le site lui-même : aucune requête n'est envoyée à Google.</p>
+  {ANALYTICS_TOKEN
+    ? <p>Ce site ne dépose aucun cookie et n'utilise aucun traceur publicitaire. Il mesure sa fréquentation avec <strong>Cloudflare Web Analytics</strong> : un petit script, chargé depuis static.cloudflareinsights.com, envoie les mesures à Cloudflare. Selon Cloudflare, il n'enregistre rien sur votre appareil, ne suit pas les visiteurs d'un site à l'autre, et votre adresse IP est écartée dès réception sans être conservée. Vous pouvez le bloquer avec un bloqueur de contenu : le site fonctionne sans lui.</p>
+    : <p>Ce site ne dépose aucun cookie et n'utilise ni statistiques, ni traceur publicitaire.</p>}
+  <p>Les polices sont hébergées sur le site lui-même : aucune requête n'est envoyée à Google.</p>
 
   <h2>Vos droits</h2>
   <p>Vous pouvez demander à tout moment l'accès à vos données, leur rectification ou leur suppression. Écrivez-moi (<a href={href}>{label}</a>) ; je réponds dans les 30 jours. Vous pouvez aussi vous adresser au <a href="https://www.edoeb.admin.ch" rel="noopener">Préposé fédéral à la protection des données et à la transparence</a>.</p>

@@ -1,43 +1,104 @@
-# Site professionnel d'Aidan Breslin
+# Site d'Aidan Breslin, sites pour studios
 
-Site vitrine en [Astro](https://astro.build), 100 % statique : Astro transforme les fichiers de `src/` en pages HTML complètes dans `dist/`. Tout le texte est dans le HTML, donc lisible par Google et ChatGPT sans JavaScript.
+Site vitrine fait avec [Astro](https://astro.build). Astro lit les fichiers du dossier `src/` et fabrique de simples pages HTML dans le dossier `dist/`. C'est `dist/` qui est publié : il n'y a ni serveur ni base de données à entretenir.
 
-## Démarrer
+Le cycle est toujours le même : **modifier → vérifier → reconstruire → publier**.
+
+## 1. Installer (une seule fois)
+
+Il faut [Node.js](https://nodejs.org) 22.23.4 ou plus récent, et Git. Dans un terminal, dans le dossier du projet :
 
 ```bash
 npm install
-cp .env.example .env   # puis compléter l'e-mail et la clé du formulaire
-npm run dev            # http://localhost:4321, mis à jour à chaque sauvegarde
-npm run build          # fabrique dist/
-npm run preview        # montre dist/, le site tel qu'il sera en ligne
+cp .env.example .env
 ```
 
-Il faut Node.js 22.23.4 ou plus récent.
+Ouvrir ensuite `.env` et compléter :
 
-## Où changer quoi
+| Variable | À quoi elle sert | Si elle est vide |
+| --- | --- | --- |
+| `PUBLIC_CONTACT_EMAIL` | adresse affichée sur le site et dans les pages légales | aucune adresse affichée, et la publication sur Cloudflare Pages échoue exprès |
+| `PUBLIC_WEB3FORMS_KEY` | envoi du formulaire ([web3forms.com](https://web3forms.com)) | le formulaire ouvre la messagerie du visiteur |
+| `PUBLIC_CF_ANALYTICS_TOKEN` | statistiques Cloudflare, sans cookies | aucune statistique |
+
+Ces trois valeurs sont visibles dans le site publié, c'est normal. **Ne jamais y mettre de mot de passe ni de clé secrète.** Le fichier `.env` reste sur l'ordinateur, il n'est pas envoyé sur GitHub.
+
+La politique de confidentialité s'adapte toute seule : elle cite Web3Forms et les statistiques seulement s'ils sont activés.
+
+## 2. Modifier
+
+```bash
+npm run dev
+```
+
+Ouvrir http://localhost:4321 : la page se met à jour à chaque sauvegarde. `Ctrl + C` pour arrêter.
 
 | Je veux changer… | Fichier |
 | --- | --- |
-| le domaine, le téléphone, l'adresse, le prix | `src/config.mjs` |
-| l'e-mail affiché, la clé Web3Forms | `.env` en local, variables d'environnement sur Cloudflare Pages |
-| le texte d'une section | `src/components/` (un fichier par section) |
-| les couleurs, les polices | haut de `src/styles/global.css` |
-| le titre et la description Google | `src/pages/` |
-| ma photo | déposer `portrait.jpg` dans `src/assets/` |
+| le prix, le téléphone, l'adresse, le domaine | `src/config.mjs` |
+| le texte d'une section | `src/components/` : `Hero`, `Constat`, `Methode`, `Inclus`, `Concepts`, `Tarif`, `Faq`, `APropos`, `Contact` |
+| le menu, le pied de page | `src/components/Header.astro`, `Footer.astro` |
+| le titre et la description Google de l'accueil | bas de `src/pages/index.astro` |
+| les pages légales | `src/pages/mentions-legales.astro`, `confidentialite.astro` |
+| les couleurs | haut de `src/styles/global.css` (thème clair, puis thème sombre) |
+| ma photo | déposer `portrait.jpg` dans `src/assets/` : elle remplace « AB » |
+| l'aperçu WhatsApp | remplacer `public/og.png` (1200 × 630) |
 
-`PUBLIC_CONTACT_EMAIL` et `PUBLIC_WEB3FORMS_KEY` sont visibles dans le site publié, c'est normal. Le fichier `.env` n'est pas envoyé sur GitHub : il faut donc recopier ces deux variables dans Cloudflare Pages.
+À savoir :
 
-## Le formulaire
+- Si le prix change, corriger aussi la description Google dans `src/pages/index.astro` : elle contient « 999 CHF ».
+- Si la politique de confidentialité change, corriger sa date.
+- Les textes entre apostrophes `'…'` qui contiennent une apostrophe doivent passer entre guillemets `"…"`.
 
-- Avec une clé Web3Forms : la demande est envoyée directement.
-- Sans clé, avec un e-mail : la messagerie du visiteur s'ouvre, message prérempli.
-- Sans clé ni e-mail : le formulaire dit qu'il n'est pas activé et renvoie au téléphone.
+## 3. Reconstruire et vérifier
 
-La page de confidentialité s'adapte selon que la clé est présente ou non.
+```bash
+npm run build     # fabrique dist/ ; doit finir par « Complete! »
+npm run preview   # montre le résultat exact sur http://localhost:4321
+```
 
-## Avant la mise en ligne
+Regarder la page sur ordinateur et en largeur de téléphone, puis essayer le formulaire.
 
-- [ ] Confirmer le domaine dans `src/config.mjs`
-- [ ] Compléter les deux variables et envoyer un vrai message de test
-- [ ] Dans Cloudflare, laisser « Bot Fight Mode » et Web Analytics désactivés : le premier dépose un cookie, le second est une statistique, et la page de confidentialité promet l'absence des deux
-- [ ] Rediriger `www` vers le domaine principal avec une « Bulk Redirect » dans Cloudflare : le fichier `_redirects` de Pages ne sait pas rediriger d'un domaine à un autre
+## 4. Mettre en ligne
+
+### La première fois
+
+1. Sur [dash.cloudflare.com](https://dash.cloudflare.com), créer un projet **Pages** connecté à ce dépôt GitHub.
+2. Choisir la branche de production, la commande `npm run build` et le dossier `dist`.
+3. Dans les variables d'environnement du projet, recopier les trois lignes de `.env`.
+4. Lancer le déploiement, puis relier le nom de domaine dans l'onglet des domaines personnalisés.
+5. Rediriger `www` vers le domaine principal avec une [Bulk Redirect](https://developers.cloudflare.com/pages/how-to/www-redirect). Le fichier `_redirects` ne sait pas le faire.
+
+### Ensuite, à chaque modification
+
+```bash
+git add -A
+git commit -m "Ce que j'ai changé"
+git push
+```
+
+Un `git push` sur la branche de production suffit : Cloudflare reconstruit et publie le site tout seul. Une variable modifiée dans Cloudflare ne prend effet qu'après un nouveau déploiement.
+
+### Revenir en arrière
+
+Dans Cloudflare Pages, liste des déploiements : choisir une version précédente et la rétablir. Puis corriger le code, sinon le prochain `git push` remettra l'erreur en ligne.
+
+## Statistiques
+
+Dans Cloudflare, **Web Analytics** : ajouter le site, choisir l'installation par **extrait JavaScript** (« JS snippet »), et copier seulement le jeton, la suite de lettres et de chiffres après `"token":`. Le coller dans `PUBLIC_CF_ANALYTICS_TOKEN`.
+
+Ne pas activer en plus l'installation automatique, sinon les visites seraient comptées deux fois. Laisser aussi « Bot Fight Mode » désactivé : il dépose un cookie, alors que la politique de confidentialité promet qu'il n'y en a pas.
+
+## Entretien
+
+Deux ou trois fois par an :
+
+```bash
+npm audit         # doit afficher « found 0 vulnerabilities »
+npm update
+npm run build
+```
+
+Ne pas lancer `npm audit fix --force` sans réfléchir : la commande peut installer une version d'Astro incompatible.
+
+Le bloc `overrides` de `package.json` impose des versions corrigées de `css-select`, `css-what` et `domutils`, trois paquets utilisés par Astro. Il pourra être supprimé quand Astro les aura mis à jour : le retirer, lancer `npm install`, puis `npm audit`.

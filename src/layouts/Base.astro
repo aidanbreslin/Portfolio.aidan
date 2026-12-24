@@ -13,6 +13,7 @@ import sans from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config.mjs';
+import { ANALYTICS_TOKEN } from '../contact';
 
 interface Props { title: string; description: string; noindex?: boolean; jsonLd?: object }
 const { title, description, noindex = false, jsonLd } = Astro.props;
@@ -59,6 +60,7 @@ const imageAlt = 'Aidan Breslin, sites pour studios à Genève : « Des sites à
 <Header />
 <main id="contenu"><slot /></main>
 <Footer />
+{ANALYTICS_TOKEN && import.meta.env.PROD && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: ANALYTICS_TOKEN })}></script>}
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const groups = document.querySelectorAll<HTMLElement>('[data-reveal]');
