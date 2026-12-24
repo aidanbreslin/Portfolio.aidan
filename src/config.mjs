@@ -17,3 +17,6 @@ export const SITE = {
 // Prix unique, en francs suisses. Le bloc Tarif et les données Google le reprennent.
 // La description Google, elle, se modifie dans src/pages/index.astro.
 export const PRICE = 999;
+// Paiement en deux fois : à la signature, puis à la mise en ligne. Repris dans Tarif et Conditions.
+export const DEPOSIT = 500;
+export const BALANCE = PRICE - DEPOSIT;

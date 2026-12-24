@@ -1,11 +1,11 @@
 :root{color-scheme:light;
 /* --bronze : grands titres et filets. --bronze-t : petits textes, assombri pour le contraste AA. */
---bg:#F6F1E9;--paper:#FBF8F3;--ink:#1E1B18;--soft:#6B5F54;--sand:#E8DDCD;--line:#DCCFBC;--bronze:#9A6E45;--bronze-t:#7F5732;
+--bg:#F6F1E9;--paper:#FBF8F3;--ink:#1E1B18;--soft:#6B5F54;--sand:#E8DDCD;--line:#DCCFBC;--bronze:#9A6E45;--bronze-t:#7F5732;--field:#8C7B68;
 --deep:#2A1F17;--cream:#F6F1E9;
 --serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,sans-serif}
 /* Thème sombre. Une requête média, et non light-dark(), que les iPhone antérieurs à iOS 17.5 ignorent. */
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;
---bg:#17130F;--paper:#201A15;--ink:#F1E9DD;--soft:#B9AC9C;--sand:#2C241D;--line:#3A3027;--bronze:#C9A27A;--bronze-t:#C9A27A}}
+--bg:#17130F;--paper:#201A15;--ink:#F1E9DD;--soft:#B9AC9C;--sand:#2C241D;--line:#3A3027;--bronze:#C9A27A;--bronze-t:#C9A27A;--field:#85755F}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
@@ -25,6 +25,7 @@ em{font-style:italic;color:var(--bronze)}
 .btn:hover{transform:translateY(-1px)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .dark{background:var(--deep);color:var(--cream)}
+.dark :focus-visible,.pc :focus-visible{outline-color:#D9B88C}
 .dark .lead{color:#CDBFAE}.dark em,.dark .lbl{color:#D9B88C}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:16px;top:-60px;z-index:20}.skip:focus{top:10px}

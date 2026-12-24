@@ -58,7 +58,7 @@ const imageAlt = 'Aidan Breslin, sites pour studios à Genève : « Des sites à
 <body>
 <a class="btn skip" href="#contenu">Aller au contenu</a>
 <Header />
-<main id="contenu"><slot /></main>
+<main id="contenu" tabindex="-1"><slot /></main>
 <Footer />
 {ANALYTICS_TOKEN && import.meta.env.PROD && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: ANALYTICS_TOKEN })}></script>}
 <script>

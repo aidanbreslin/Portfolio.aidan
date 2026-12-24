@@ -35,11 +35,11 @@ Ouvrir http://localhost:4321 : la page se met à jour à chaque sauvegarde. `Ctr
 
 | Je veux changer… | Fichier |
 | --- | --- |
-| le prix, le téléphone, l'adresse, le domaine | `src/config.mjs` |
+| le prix et son paiement en deux fois, le téléphone, l'adresse, le domaine | `src/config.mjs` |
 | le texte d'une section | `src/components/` : `Hero`, `Constat`, `Methode`, `Inclus`, `Concepts`, `Tarif`, `Faq`, `APropos`, `Contact` |
 | le menu, le pied de page | `src/components/Header.astro`, `Footer.astro` |
 | le titre et la description Google de l'accueil | bas de `src/pages/index.astro` |
-| les pages légales | `src/pages/mentions-legales.astro`, `confidentialite.astro` |
+| les pages légales | `src/pages/mentions-legales.astro`, `confidentialite.astro`, `conditions.astro` |
 | les couleurs | haut de `src/styles/global.css` (thème clair, puis thème sombre) |
 | ma photo | déposer `portrait.jpg` dans `src/assets/` : elle remplace « AB » |
 | l'aperçu WhatsApp | remplacer `public/og.png` (1200 × 630) |

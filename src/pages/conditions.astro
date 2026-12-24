@@ -1,0 +1,25 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { SITE, PRICE, DEPOSIT, BALANCE } from '../config.mjs';
+---
+<Legal title="Conditions | Aidan Breslin, sites pour studios" description="Conditions de création de votre site de studio : prix fixe de 999 CHF, paiement en deux fois, deux tours de corrections, propriété du site et annulation.">
+  <div class="lbl">Avant de commencer</div>
+  <h1>Conditions</h1>
+  <p>Dernière mise à jour : 24 décembre 2026. Ces conditions s'appliquent à la création de site proposée par {SITE.name} au prix fixe de {PRICE} CHF.</p>
+  <h2>Prix et paiement</h2>
+  <p>Le site coûte {PRICE} CHF, sans TVA (non assujetti), payables en deux fois :</p>
+  <ul>
+    <li><strong>{DEPOSIT} CHF à la signature</strong> (l'acompte) ;</li>
+    <li><strong>{BALANCE} CHF à la mise en ligne</strong>.</li>
+  </ul>
+  <h2>Corrections</h2>
+  <p>Deux tours de corrections sont inclus. Au-delà, les changements se font sur devis, avec votre accord.</p>
+  <h2>Propriété du site</h2>
+  <p>Le site vous appartient, droits compris, dès que le prix est entièrement payé.</p>
+  <h2>Si vous annulez</h2>
+  <p>Si vous annulez après le début du travail, l'acompte de {DEPOSIT} CHF n'est pas remboursé.</p>
+  <h2>Si je ne livre pas</h2>
+  <p>Si je ne livre pas le site, je vous rembourse l'acompte de {DEPOSIT} CHF.</p>
+  <h2>Coordonnées</h2>
+  <p>Mes coordonnées complètes figurent dans les <a href="/mentions-legales/">mentions légales</a>.</p>
+</Legal>
