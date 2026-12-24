@@ -7,7 +7,9 @@ import { EMAIL } from '../contact';
   <div class="lbl">Informations légales</div>
   <h1>Mentions <em>légales</em></h1>
   <h2>Éditeur du site</h2>
-  <p><strong>{SITE.name}</strong><br>{SITE.city}, Suisse<br>{EMAIL && <Fragment>E-mail : <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br></Fragment>}Téléphone : <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+  <p><strong>{SITE.name}</strong>, {SITE.legal}<br>{SITE.street}, {SITE.postalCode} {SITE.town}, Suisse<br>{EMAIL && <Fragment>E-mail : <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br></Fragment>}Téléphone : <a href={SITE.phoneHref}>{SITE.phone}</a><br>Non assujetti à la TVA</p>
+  <h2>Responsable du contenu</h2>
+  <p>{SITE.name}</p>
   <h2>Hébergement</h2>
   <p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis (<a href="https://www.cloudflare.com" rel="noopener">cloudflare.com</a>).</p>
   <h2>Concepts présentés</h2>

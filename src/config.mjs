@@ -7,13 +7,13 @@ export const SITE = {
   phone: '+41 77 493 56 48',
   phoneHref: 'tel:+41774935648',
   city: 'Genève',
+  legal: 'création de sites web (entreprise individuelle)',
+  street: 'Chemin des Béatrix 7',
+  postalCode: '1248',
+  town: 'Hermance',
   demoUrl: 'https://site-temoin.pages.dev',
 };
 
-export const OFFER = {
-  price: 999,
-  regularPrice: 1900,
-  // Places « studio fondateur » : passer spotsLeft à 2, 1, puis 0 après chaque signature.
-  spots: 3,
-  spotsLeft: 3,
-};
+// Prix unique, en francs suisses. Le bloc Tarif et les données Google le reprennent.
+// La description Google, elle, se modifie dans src/pages/index.astro.
+export const PRICE = 999;

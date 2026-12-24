@@ -9,7 +9,7 @@ import Tarif from '../components/Tarif.astro';
 import Faq from '../components/Faq.astro';
 import APropos from '../components/APropos.astro';
 import Contact from '../components/Contact.astro';
-import { SITE, OFFER } from '../config.mjs';
+import { SITE, PRICE } from '../config.mjs';
 import { EMAIL } from '../contact';
 
 const jsonLd = {
@@ -22,8 +22,8 @@ const jsonLd = {
   image: `${SITE.url}/og.png`,
   email: EMAIL || undefined,
   telephone: SITE.phone,
-  priceRange: `${OFFER.price} CHF`,
-  address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: 'GE', addressCountry: 'CH' },
+  priceRange: `${PRICE} CHF`,
+  address: { '@type': 'PostalAddress', postalCode: SITE.postalCode, addressLocality: SITE.town, addressRegion: 'GE', addressCountry: 'CH' },
   founder: { '@type': 'Person', name: SITE.name },
   areaServed: [
     { '@type': 'City', name: 'Genève' },
@@ -32,9 +32,9 @@ const jsonLd = {
   ],
   makesOffer: {
     '@type': 'Offer',
-    name: 'Offre studio fondateur',
-    description: `Site complet jusqu'à 5 pages, réservation intégrée et espace d'édition. Prix de lancement réservé aux ${OFFER.spots} premiers studios.`,
-    price: OFFER.price,
+    name: 'Site complet pour studio',
+    description: `Site complet jusqu'à 5 pages, réservation intégrée et espace d'édition. Prix fixe.`,
+    price: PRICE,
     priceCurrency: 'CHF',
     itemOffered: { '@type': 'Service', name: 'Création de site web pour studio de Pilates, de yoga ou de bien-être' },
   },

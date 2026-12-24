@@ -9,25 +9,36 @@ const label = EMAIL || SITE.phone;
   <div class="lbl">Loi fédérale sur la protection des données (nLPD)</div>
   <h1>Politique de <em>confidentialité</em></h1>
   <p>Dernière mise à jour : 24 décembre 2026.</p>
+
   <h2>Responsable du traitement</h2>
-  <p><strong>{SITE.name}</strong>, {SITE.city}, Suisse. Pour toute question : <a href={href}>{label}</a>.</p>
+  <p><strong>{SITE.name}</strong>, {SITE.legal}<br>{SITE.street}, {SITE.postalCode} {SITE.town}, Suisse<br>{EMAIL && <Fragment>E-mail : <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br></Fragment>}Téléphone : <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+
   <h2>Données collectées</h2>
-  <p>Seulement celles que vous écrivez dans le formulaire de contact : votre nom, le nom de votre studio, votre e-mail et votre message. Si vous m'écrivez ou m'appelez directement, je reçois aussi votre adresse e-mail ou votre numéro.</p>
-  <h2>Pourquoi</h2>
-  <p>Pour répondre à votre demande, préparer votre maquette et, si vous le souhaitez, un devis. Vos données ne sont ni vendues, ni utilisées pour de la publicité.</p>
-  <h2>Qui les traite</h2>
+  <ul>
+    <li><strong>Formulaire de contact</strong> : votre nom, le nom de votre studio, votre e-mail et votre message. Si vous m'écrivez ou m'appelez directement, je reçois aussi votre adresse e-mail ou votre numéro.</li>
+    <li><strong>Données techniques de connexion</strong> : adresse IP, date et heure, page demandée, type de navigateur. L'hébergeur les traite pour afficher le site et le protéger.</li>
+  </ul>
+
+  <h2>But</h2>
+  <p>Répondre à votre demande et préparer une maquette ou un devis. Vos données ne sont ni vendues, ni utilisées pour de la publicité.</p>
+
+  <h2>Durée de conservation</h2>
+  <p>Sans suite à votre demande, je supprime nos échanges 12 mois après le dernier. Si nous signons un contrat, les documents comptables sont gardés 10 ans, comme la loi suisse l'exige.</p>
+  {FORM_KEY && <p>Web3Forms indique conserver les envois du formulaire jusqu'à trois ans sur ses propres serveurs. Vous pouvez me demander de les faire effacer plus tôt.</p>}
+
+  <h2>Prestataires et transferts à l'étranger</h2>
   <ul>
     {FORM_KEY
-      ? <li><strong>Web3Forms</strong> (Web3Creative, Inde) transmet le contenu du formulaire vers ma boîte e-mail. Ses serveurs se trouvent aux États-Unis.</li>
+      ? <li><strong>Web3Forms</strong>, service de Web3Creative (Inde), transmet le contenu du formulaire vers ma boîte e-mail. Vos données sont traitées en Inde et aux États-Unis, où se trouvent ses serveurs, et peuvent l'être par ses sous-traitants, notamment dans l'Union européenne. Garantie : les clauses contractuelles types de la Commission européenne, intégrées à son <a href="https://web3forms.com/dpa" rel="noopener">accord de traitement des données</a>, qui vise aussi les transferts depuis la Suisse.</li>
       : <li><strong>Votre propre messagerie</strong> : le formulaire prépare un e-mail que vous envoyez vous-même. Aucun service de formulaire n'intervient.</li>}
-    <li><strong>Apple</strong> (iCloud) héberge ma boîte e-mail. Des données peuvent être traitées hors de Suisse, notamment aux États-Unis.</li>
-    <li><strong>Cloudflare</strong> (États-Unis) héberge ce site et traite des données techniques, comme votre adresse IP, pour l'afficher et le protéger, sur des serveurs répartis dans le monde.</li>
+    <li><strong>Cloudflare, Inc.</strong> (États-Unis) héberge ce site sur des serveurs répartis dans le monde et traite les données techniques de connexion. Garantie : sa certification au <a href="https://www.dataprivacyframework.gov/participant/5666" rel="noopener">Swiss-U.S. Data Privacy Framework</a>, complétée par les clauses contractuelles types de son <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">accord de traitement des données</a>.</li>
+    <li><strong>Apple Distribution International Limited</strong> (Irlande) fournit ma boîte e-mail iCloud. Les messages peuvent être stockés aux États-Unis par Apple Inc. Garantie : les clauses contractuelles types mentionnées dans son <a href="https://www.apple.com/legal/privacy/fr-ww/" rel="noopener">engagement de confidentialité</a>.</li>
   </ul>
-  {FORM_KEY && <p>L'Inde ne figure pas parmi les pays dont la Suisse reconnaît le niveau de protection des données comme suffisant. L'envoi du formulaire sert à traiter votre demande ; si vous préférez éviter ce service, contactez-moi directement par e-mail ou par téléphone.</p>}
-  <h2>Durée de conservation</h2>
-  <p>Si nous ne travaillons pas ensemble, je supprime vos messages au plus tard 12 mois après notre dernier échange. Si nous signons un contrat, les documents comptables sont gardés 10 ans, comme la loi suisse l'exige.{FORM_KEY && " Web3Forms indique conserver les envois jusqu'à trois ans sur ses serveurs ; sur demande de votre part, je lui demande de les effacer plus tôt."}</p>
-  <h2>Cookies et statistiques</h2>
-  <p>Ce site n'utilise aucun cookie, aucun traceur publicitaire et aucun outil de statistiques. Les polices sont hébergées sur le site lui-même : aucune requête n'est envoyée à Google.</p>
+  {FORM_KEY && <p>Si vous préférez éviter le service de formulaire, contactez-moi directement par e-mail ou par téléphone.</p>}
+
+  <h2>Cookies, statistiques et polices</h2>
+  <p>Ce site ne dépose aucun cookie et n'utilise ni statistiques, ni traceur publicitaire. Les polices sont hébergées sur le site lui-même : aucune requête n'est envoyée à Google.</p>
+
   <h2>Vos droits</h2>
-  <p>Vous pouvez demander à tout moment quelles données je détiens sur vous, les faire corriger, les recevoir ou les faire supprimer. Il suffit de me contacter (<a href={href}>{label}</a>) ; je réponds dans les 30 jours. Vous pouvez aussi vous adresser au <a href="https://www.edoeb.admin.ch" rel="noopener">Préposé fédéral à la protection des données et à la transparence</a>.</p>
+  <p>Vous pouvez demander à tout moment l'accès à vos données, leur rectification ou leur suppression. Écrivez-moi (<a href={href}>{label}</a>) ; je réponds dans les 30 jours. Vous pouvez aussi vous adresser au <a href="https://www.edoeb.admin.ch" rel="noopener">Préposé fédéral à la protection des données et à la transparence</a>.</p>
 </Legal>

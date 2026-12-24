@@ -1,7 +1,5 @@
 ---
-import { OFFER } from '../config.mjs';
-const { price, regularPrice, spots, spotsLeft } = OFFER;
-const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+import { PRICE as price } from '../config.mjs';
 const first = Math.ceil(price / 2);
 ---
 <section class="band" id="tarif"><div class="wrap">
@@ -9,12 +7,12 @@ const first = Math.ceil(price / 2);
   <h2>Un prix fixe, <em>annoncé dès le départ.</em></h2>
   <div class="pricing">
     <div class="pc">
-      <div class="lbl">Offre studio fondateur</div>
-      <div class="price"><b><span id="tick" data-from={regularPrice} data-to={price}>{price}</span></b><small>CHF</small><s><span class="sr">au lieu de </span>{fmt(regularPrice)} CHF</s></div>
-      <div class="cond">Réservée aux {spots} premiers studios, en échange d'un court témoignage.</div>
+      <div class="lbl">Votre site, tout compris</div>
+      <div class="price"><b><span id="tick" data-to={price}>{price}</span></b><small>CHF</small></div>
+      <p class="cond"><strong>Prix fixe pour un site complet.</strong><br>Non assujetti à la TVA.</p>
       <ul><li>Maquette offerte avant tout engagement</li><li>Site complet, jusqu'à 5 pages</li><li>Réservation intégrée et espace d'édition</li><li>Deux tours de corrections</li><li>Mise en ligne et prise en main de 30 minutes</li></ul>
+      <p class="cond care">Entretien non inclus : le site est conçu pour fonctionner sans maintenance. Les modifications importantes après la mise en ligne sont possibles sur devis.</p>
       <a class="btn" href="#contact">Demander ma maquette offerte →</a>
-      <div class="spots">{Array.from({ length: spots }, (_, i) => <i class:list={{ e: i >= spotsLeft }}></i>)}<span>{spotsLeft} place{spotsLeft > 1 ? 's' : ''} à ce prix</span></div>
     </div>
     <div class="side">
       <div class="sc"><h3>Paiement en deux fois</h3><div class="pay"><div><b>{first} CHF</b><span>à la signature</span></div><div><b>{price - first} CHF</b><span>à la mise en ligne</span></div></div><p class="note">Le site vous appartient dès le paiement complet.</p></div>
@@ -22,15 +20,15 @@ const first = Math.ceil(price / 2);
         <div class="r"><span>Votre site, une fois pour toutes</span><b>{price} CHF</b><div class="bar"><i style="width:68%"></i></div></div>
         <div class="r"><span>Hébergement</span><b>0 CHF / an</b><div class="bar"><i style="width:2%"></i></div></div>
         <div class="r"><span>Nom de domaine .ch, environ</span><b>15 CHF / an</b><div class="bar"><i style="width:4%"></i></div></div>
-      </div><p class="note">Modifications importantes après la mise en ligne : sur devis, à l'heure, seulement si vous le souhaitez.</p></div>
+      </div></div>
     </div>
   </div>
 </div></section>
 <script>
-  // Le vrai prix est déjà dans le HTML ; l'animation le fait seulement défiler une fois.
+  // Le vrai prix est déjà dans le HTML ; l'animation le fait seulement compter depuis 0, une fois.
   const el = document.querySelector<HTMLElement>('#tick')!;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const from = Number(el.dataset.from), to = Number(el.dataset.to);
+    const to = Number(el.dataset.to);
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
@@ -38,7 +36,7 @@ const first = Math.ceil(price / 2);
       const step = (t: number) => {
         start ||= t;
         const p = Math.min(1, (t - start) / 1100);
-        el.textContent = String(Math.round(from + (to - from) * (1 - (1 - p) ** 3)));
+        el.textContent = String(Math.round(to * (1 - (1 - p) ** 3)));
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
@@ -54,13 +52,12 @@ section{background:var(--paper)}
 .pc .lbl{color:#D9B88C}
 .price{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:6px 0 24px}
 .price b{font:400 clamp(64px,9vw,104px)/1 var(--serif)}.price small{font-size:18px}
-.price s{color:#A9998A;font-size:18px}
-.cond{color:#CDBFAE;font-size:15px}
-ul{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:10px;color:#E6DBCB;font-size:15px}
+#tick{display:inline-block;min-width:3ch}
+.cond{color:#CDBFAE;font-size:15px;margin:0}.cond strong{color:var(--cream);font-weight:500}
+.care{margin:0 0 28px;max-width:54ch;position:relative;z-index:1}
+ul{list-style:none;padding:0;margin:24px 0;display:grid;gap:10px;color:#E6DBCB;font-size:15px}
 li::before{content:"—";color:#D9B88C;margin-right:10px}
 .pc .btn{background:var(--cream);color:var(--deep);border-color:var(--cream);position:relative;z-index:1}
-.spots{display:flex;gap:8px;margin-top:20px;font-size:13px;color:#CDBFAE;align-items:center}
-.spots i{width:26px;height:6px;border-radius:6px;background:#D9B88C}.spots i.e{background:rgba(246,241,233,.2)}
 .side{display:grid;gap:20px}
 .sc{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px}
 h3{font-size:24px;margin-bottom:12px}
