@@ -17,7 +17,7 @@ Ouvrir ensuite `.env` et compléter :
 
 | Variable | À quoi elle sert | Si elle est vide |
 | --- | --- | --- |
-| `PUBLIC_CONTACT_EMAIL` | adresse affichée sur le site et dans les pages légales | aucune adresse affichée, et la publication sur Cloudflare Pages échoue exprès |
+| `PUBLIC_CONTACT_EMAIL` | adresse affichée sur le site et dans les pages légales | aucune adresse affichée ; la publication échoue exprès si la clé du formulaire, elle, est remplie |
 | `PUBLIC_WEB3FORMS_KEY` | envoi du formulaire ([web3forms.com](https://web3forms.com)) | le formulaire ouvre la messagerie du visiteur |
 | `PUBLIC_CF_ANALYTICS_TOKEN` | statistiques Cloudflare, sans cookies | aucune statistique |
 
@@ -64,11 +64,12 @@ Regarder la page sur ordinateur et en largeur de téléphone, puis essayer le fo
 
 ### La première fois
 
-1. Sur [dash.cloudflare.com](https://dash.cloudflare.com), créer un projet **Pages** connecté à ce dépôt GitHub.
-2. Choisir la branche de production, la commande `npm run build` et le dossier `dist`.
-3. Dans les variables d'environnement du projet, recopier les trois lignes de `.env`.
-4. Lancer le déploiement, puis relier le nom de domaine dans l'onglet des domaines personnalisés.
-5. Rediriger `www` vers le domaine principal avec une [Bulk Redirect](https://developers.cloudflare.com/pages/how-to/www-redirect). Le fichier `_redirects` ne sait pas le faire.
+1. Sur [dash.cloudflare.com](https://dash.cloudflare.com) : **Compute**, **Workers & Pages**, **Create application**, **From Git repository**, puis choisir ce dépôt.
+2. Garder la commande `npm run build` et la commande `npx wrangler deploy`. Le fichier `wrangler.jsonc` indique à Cloudflare de publier le dossier `dist`.
+3. Lancer le déploiement.
+4. Dans **Settings**, **Build**, **Build variables and secrets**, recopier les lignes de `.env`, puis relancer un déploiement. Attention : l'autre rubrique « Variables & Secrets » ne sert pas à la fabrication du site.
+5. Ajouter le nom de domaine à Cloudflare, puis le relier dans **Settings**, **Domains & Routes**.
+6. Rediriger `www` vers le domaine principal avec une [règle de redirection](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/).
 
 ### Ensuite, à chaque modification
 
@@ -82,7 +83,7 @@ Un `git push` sur la branche de production suffit : Cloudflare reconstruit et pu
 
 ### Revenir en arrière
 
-Dans Cloudflare Pages, liste des déploiements : choisir une version précédente et la rétablir. Puis corriger le code, sinon le prochain `git push` remettra l'erreur en ligne.
+Dans Cloudflare, onglet **Deployments** du projet : choisir une version précédente et la rétablir. Puis corriger le code, sinon le prochain `git push` remettra l'erreur en ligne.
 
 ## Statistiques
 

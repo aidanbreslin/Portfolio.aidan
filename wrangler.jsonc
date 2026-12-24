@@ -1,0 +1,9 @@
+{
+  // Publication sur Cloudflare Workers : seulement des fichiers statiques, aucun code serveur.
+  "name": "portfolio-aidan",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
