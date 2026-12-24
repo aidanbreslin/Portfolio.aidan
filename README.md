@@ -46,6 +46,7 @@ Ouvrir http://localhost:4321 : la page se met à jour à chaque sauvegarde. `Ctr
 
 À savoir :
 
+- Si une règle de paiement ou d'annulation change, corriger la date en haut de la page Conditions.
 - Si le prix change, corriger aussi la description Google dans `src/pages/index.astro` : elle contient « 999 CHF ».
 - Si la politique de confidentialité change, corriger sa date.
 - Les textes entre apostrophes `'…'` qui contiennent une apostrophe doivent passer entre guillemets `"…"`.

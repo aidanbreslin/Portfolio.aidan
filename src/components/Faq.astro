@@ -5,12 +5,12 @@ const faq = [
   ['Est-ce que je peux modifier le site moi-même ?', "Oui. Vous changez horaires, textes, prix et photos depuis un espace d'édition simple, sans toucher au code. Je vous montre tout pendant 30 minutes."],
   ['Ça marche avec mon outil de réservation ?', "Oui, s'il propose un module à intégrer, comme bsport, Eversports, Mindbody ou agenda.ch. Vos clients réservent directement depuis votre site."],
   ['À qui appartient le site ?', "À vous. Le nom de domaine, l'hébergement et les comptes sont ouverts à votre nom dès le départ, et les droits vous sont cédés au paiement complet."],
-  ["Et s'il y a un problème après la mise en ligne ?", "Le site est conçu pour fonctionner sans entretien. Si vous souhaitez des changements importants plus tard, je vous fais un devis à l'heure, sans obligation."],
+  ["Et s'il y a un problème après la mise en ligne ?", "Le site est conçu pour demander très peu d'entretien. Si vous souhaitez des changements importants plus tard, je vous fais un devis à l'heure, sans obligation."],
 ];
 ---
 <section class="band" id="faq"><div class="wrap">
   <div class="lbl">Questions fréquentes</div>
-  <h2>Ce qu'on me demande <em>le plus souvent.</em></h2>
+  <h2>Vos questions, <em>mes réponses.</em></h2>
   <div class="faq">{faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
 </div></section>
 <style>

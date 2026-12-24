@@ -2,19 +2,19 @@
 const items = [
   ['Design sur mesure', 'À vos couleurs, avec vos photos et votre ton.'],
   ["Jusqu'à 5 pages", 'Accueil, cours, tarifs, équipe, contact.'],
-  ['Parfait sur téléphone', "Pensé d'abord pour le mobile."],
+  ['Soigné sur téléphone', "Pensé d'abord pour le mobile."],
   ['Réservation intégrée', 'Votre outil actuel, directement sur le site.'],
   ["Espace d'édition", 'Horaires, textes et photos modifiables par vous.'],
   ['Pensé pour Google', 'Titres, descriptions, plan du site et aperçu WhatsApp soignés.'],
   ['Mise en ligne à votre nom', 'Hébergement gratuit à ce jour, domaine à vous.'],
-  ['Conforme à la nLPD', 'Page de confidentialité incluse.'],
+  ['Page de confidentialité (nLPD)', 'Incluse avec votre site.'],
 ];
 ---
 <section class="band" id="inclus"><div class="wrap inc">
   <div>
     <div class="lbl">Ce qui est inclus</div>
     <h2>Un site complet, <em>que vous gardez.</em></h2>
-    <p class="lead mt">Pas d'abonnement mensuel, pas de dépendance. L'hébergement est gratuit à ce jour, le nom de domaine et les comptes sont à votre nom.</p>
+    <p class="lead mt">Aucun abonnement chez moi. L'hébergement est gratuit à ce jour, le nom de domaine et les comptes sont à votre nom.</p>
     <div class="demo">
       <div class="lbl">Essayez : c'est aussi simple pour vous</div>
       <div class="row"><label for="h">Lundi · Pilates Reformer<span class="sr">, horaire</span></label><input id="h" value="07:00" maxlength="12" autocomplete="off"></div>
@@ -31,7 +31,7 @@ const items = [
   let timer = 0;
   document.querySelector('#save')!.addEventListener('click', () => {
     const value = input.value.trim() || '07:00';
-    ok.textContent = 'Enregistré. En ligne dans environ une minute.';
+    ok.textContent = 'Enregistré. En ligne en quelques minutes.';
     clearTimeout(timer);
     timer = window.setTimeout(() => { shown.textContent = value; ok.textContent = "C'est en ligne."; }, 900);
   });

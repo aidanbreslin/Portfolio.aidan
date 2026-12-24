@@ -1,15 +1,15 @@
 ---
 const steps = [
-  ['i', 'Une maquette offerte', "Je prépare une proposition de page d'accueil pour votre studio, avec vos couleurs et vos cours. Vous la regardez, sans engagement.", 'Sous 48 h'],
+  ['i', 'Une maquette offerte', "Je prépare une proposition de page d'accueil pour votre studio, avec vos couleurs et vos cours. Vous la regardez, sans engagement.", 'En général sous 48 h'],
   ['ii', "On l'ajuste ensemble", 'Un appel de 20 minutes : vos envies, vos textes, vos photos. Deux tours de corrections sont inclus.', 'Semaine 1'],
-  ['iii', 'Je construis le site', "Jusqu'à 5 pages, parfait sur téléphone, avec votre outil de réservation intégré (bsport, Eversports, Mindbody…).", 'Semaines 2 et 3'],
+  ['iii', 'Je construis le site', "Jusqu'à 5 pages, soigné sur téléphone, avec votre outil de réservation intégré (bsport, Eversports, Mindbody…).", 'Semaines 2 et 3'],
   ['iv', 'Vous êtes autonome', 'Mise en ligne à votre nom, puis 30 minutes pour vous montrer comment changer un horaire ou une photo vous-même.', 'Environ 3 semaines'],
 ];
 ---
 <section class="band" id="methode"><div class="wrap">
   <div class="lbl">La méthode</div>
-  <h2>Quatre étapes, <em>et vous ne gérez rien de technique.</em></h2>
-  <p class="lead mt">Vous voyez votre site avant de payer quoi que ce soit. Ensuite, je m'occupe de tout jusqu'à la mise en ligne.</p>
+  <h2>Quatre étapes, <em>et je m'occupe de la technique.</em></h2>
+  <p class="lead mt">Vous voyez votre site avant de payer quoi que ce soit. Ensuite, je vous accompagne jusqu'à la mise en ligne.</p>
   <ol class="steps" data-reveal>
     {steps.map(([n, title, text, when]) => (
       <li class="step"><div class="n" aria-hidden="true">{n}</div><h3>{title}</h3><p>{text}</p><span class="when">{when}</span></li>

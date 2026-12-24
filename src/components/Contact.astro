@@ -9,7 +9,7 @@ const action = { direct: 'https://api.web3forms.com/submit', mail: `mailto:${EMA
   <div>
     <div class="lbl">Contact</div>
     <h2>Recevez votre <em>maquette offerte.</em></h2>
-    <p class="lead mt">Dites-moi le nom de votre studio : je vous envoie une proposition de page d'accueil sous 48 heures, sans engagement.</p>
+    <p class="lead mt">Dites-moi le nom de votre studio : je vous envoie une proposition de page d'accueil, en général sous 48 heures, sans engagement.</p>
     <div class="ways">
       {EMAIL && <a href={`mailto:${EMAIL}`}><span>E-mail</span>{EMAIL}</a>}
       <a href={SITE.phoneHref}><span>Téléphone</span>{SITE.phone}</a>
@@ -86,7 +86,7 @@ const action = { direct: 'https://api.web3forms.com/submit', mail: `mailto:${EMA
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.message);
       form.reset();
-      msg.textContent = 'Merci ! Votre demande est bien envoyée. Vous recevrez votre maquette sous 48 heures.';
+      msg.textContent = 'Merci ! Votre demande est bien envoyée. Vous recevrez votre maquette, en général sous 48 heures.';
     } catch {
       msg.textContent = `L'envoi n'a pas fonctionné. Réessayez, ou ${elsewhere}.`;
     } finally {
