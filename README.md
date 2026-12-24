@@ -62,14 +62,15 @@ Regarder la page sur ordinateur et en largeur de téléphone, puis essayer le fo
 
 ## 4. Mettre en ligne
 
-### La première fois
+### Réglages en place
 
-1. Sur [dash.cloudflare.com](https://dash.cloudflare.com) : **Compute**, **Workers & Pages**, **Create application**, **From Git repository**, puis choisir ce dépôt.
-2. Garder la commande `npm run build` et la commande `npx wrangler deploy`. Le fichier `wrangler.jsonc` indique à Cloudflare de publier le dossier `dist`.
-3. Lancer le déploiement.
-4. Dans **Settings**, **Build**, **Build variables and secrets**, recopier les lignes de `.env`, puis relancer un déploiement. Attention : l'autre rubrique « Variables & Secrets » ne sert pas à la fabrication du site.
-5. Ajouter le nom de domaine à Cloudflare, puis le relier dans **Settings**, **Domains & Routes**.
-6. Rediriger `www` vers le domaine principal avec une [règle de redirection](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/).
+Le site est publié par **Cloudflare Pages** (projet `portfolio-aidan`), relié à ce dépôt GitHub : commande `npm run build`, dossier `dist`. Les variables de `.env` sont recopiées dans les réglages du projet, rubrique des variables d'environnement.
+
+### Relier le nom de domaine
+
+1. Dans le projet Cloudflare Pages, onglet **Custom domains**, ajouter le domaine et suivre les instructions.
+2. Mettre ce domaine dans `src/config.mjs` (`url`), puis publier. Il sert à Google et à l'image d'aperçu WhatsApp.
+3. Rediriger `www` vers le domaine principal avec une [Bulk Redirect](https://developers.cloudflare.com/pages/how-to/www-redirect).
 
 ### Ensuite, à chaque modification
 

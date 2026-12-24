@@ -1,8 +1,8 @@
 // Informations réutilisées partout. C'est le premier fichier à ouvrir pour une mise à jour.
 export const SITE = {
-  // Domaine définitif, sans www et sans barre finale.
+  // Adresse du site, sans barre finale. PROVISOIRE : à remplacer par le vrai domaine (sans www) dès qu'il est relié.
   // Il sert aux balises canonical, au sitemap, à robots.txt et à l'aperçu WhatsApp.
-  url: 'https://aidanbreslin.ch',
+  url: 'https://portfolio-aidan-7u9.pages.dev',
   name: 'Aidan Breslin',
   phone: '+41 77 493 56 48',
   phoneHref: 'tel:+41774935648',
