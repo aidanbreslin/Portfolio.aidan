@@ -69,7 +69,7 @@ Le site est publié par **Cloudflare Pages** (projet `portfolio-aidan`), relié 
 ### Relier le nom de domaine
 
 1. Dans le projet Cloudflare Pages, onglet **Custom domains**, ajouter le domaine et suivre les instructions.
-2. Mettre ce domaine dans `src/config.mjs` (`url`), puis publier. Il sert à Google et à l'image d'aperçu WhatsApp.
+2. Vérifier que ce domaine est dans `src/config.mjs` (`url`), puis publier. Il sert à Google et à l'image d'aperçu WhatsApp.
 3. Rediriger `www` vers le domaine principal avec une [Bulk Redirect](https://developers.cloudflare.com/pages/how-to/www-redirect).
 
 ### Ensuite, à chaque modification
