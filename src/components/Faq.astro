@@ -6,12 +6,16 @@ const faq = [
   ['Ça marche avec mon outil de réservation ?', "Oui, s'il propose un module à intégrer, comme bsport, Eversports, Mindbody ou agenda.ch. Vos clients réservent directement depuis votre site."],
   ['À qui appartient le site ?', "À vous. Le nom de domaine, l'hébergement et les comptes sont ouverts à votre nom dès le départ, et les droits vous sont cédés au paiement complet."],
   ["Et s'il y a un problème après la mise en ligne ?", "Le site est conçu pour demander très peu d'entretien. Si vous souhaitez des changements importants plus tard, je vous fais un devis à l'heure, sans obligation."],
+  ["L'hébergement est-il vraiment gratuit ?", "Oui, à ce jour. Le site est hébergé sur l'offre gratuite de Cloudflare Pages, sur un compte ouvert à votre nom. Si Cloudflare change un jour ses conditions ou ses prix, les éventuels frais sont à votre charge. Je vous préviendrai si je l'apprends."],
+  ['Que se passe-t-il en cas de panne ?', "Un site statique comme le vôtre tombe très rarement en panne. Pendant les 30 jours de garantie, je corrige gratuitement les défauts de mon travail. Ensuite, ou si la panne vient d'un service extérieur, j'interviens sur devis."],
+  ['Mon site est-il sauvegardé ?', 'Oui. Tout le code de votre site est conservé sur GitHub, sur un compte à votre nom. Chaque modification est enregistrée, et on peut revenir à une version précédente à tout moment.'],
+  ["Qu'est-ce que je reçois à la fin ?", "Au paiement complet, je vous remets le code de votre site, tous vos accès et un guide court.", ['/conditions/#remise', 'Voir la liste complète dans les conditions']],
 ];
 ---
 <section class="band" id="faq"><div class="wrap">
   <div class="lbl">Questions fréquentes</div>
   <h2>Vos questions, <em>mes réponses.</em></h2>
-  <div class="faq">{faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
+  <div class="faq">{faq.map(([q, a, lien], i) => <details open={i === 0}><summary>{q}</summary><p>{a}{lien && <> <a href={lien[0]}>{lien[1]}</a>.</>}</p></details>)}</div>
 </div></section>
 <style>
 .faq{max-width:860px;margin-top:40px;border-top:1px solid var(--line);interpolate-size:allow-keywords}
